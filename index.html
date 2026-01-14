@@ -1,0 +1,281 @@
+<!-- 
+PLAN NARRATIVE & STRUCTURE:
+1. Animation Integration: Adding AOS (Animate On Scroll) for smooth entry effects.
+2. Minimalism: Removing redundant charts, keeping only the Sales Funnel as the core visual.
+3. Aesthetic Enhancements: Adding animated background bubbles and glow effects.
+4. Layout: Ensuring the central logo remains the anchor.
+5. Interaction: Adding hover animations to all cards.
+-->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استراتيجية متجر شراع - shera3 agency</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    
+    <!-- AOS Library for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: {
+                            deep: '#011627',
+                            blue: '#0077B6',
+                            turquoise: '#00B4D8',
+                            bright: '#00F5FF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'floating 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        floating: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #005F73, #011627 50%);
+            background-color: #011627;
+            color: #E0E1DD;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .watermark-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 70px;
+            height: 70px;
+            z-index: 1000;
+            opacity: 0.6;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border-radius: 12px;
+            background: rgba(1, 22, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+        }
+        .watermark-float:hover {
+            opacity: 1;
+            transform: scale(1.1) rotate(5deg);
+            border-color: #00F5FF;
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.5);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(0, 245, 255, 0.2);
+        }
+
+        /* Moving Background elements */
+        .bg-blob {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #011627; }
+        ::-webkit-scrollbar-thumb { background: #00B4D8; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Animated Background Blobs -->
+    <div class="bg-blob top-[-100px] right-[-100px] animate-pulse-slow"></div>
+    <div class="bg-blob bottom-[-100px] left-[-100px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+    <!-- Clickable Watermark -->
+    <a href="https://shera3agency.com/" target="_blank" class="watermark-float" title="shera3 agency">
+        <img src="https://i.ibb.co/k2RJjfS4/Artboard-2.png" alt="shera3 logo" class="w-full h-full object-contain p-2">
+    </a>
+
+    <!-- Hero Header -->
+    <header class="pt-16 pb-12 px-6 text-center">
+        <div class="container mx-auto">
+            <!-- Animated Center Logo -->
+            <div class="flex flex-col items-center justify-center mb-10" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-ocean-bright blur-[60px] opacity-20 animate-pulse"></div>
+                    <img src="https://i.ibb.co/k2RJjfS4/Artboard-2.png" alt="Logo Main" class="w-40 h-40 md:w-52 md:h-52 object-contain relative animate-float">
+                </div>
+            </div>
+            
+            <h1 class="text-4xl md:text-7xl font-black mb-6 leading-tight" data-aos="fade-up" data-aos-delay="200">
+                استراتيجية <span class="text-ocean-turquoise">شراع</span> التسويقية
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto font-light leading-relaxed mb-8" data-aos="fade-up" data-aos-delay="400">
+                نصمم رحلة العميل من اللحظة الأولى للوعي حتى الولاء المطلق للعلامة التجارية.
+            </p>
+            <div class="inline-block w-24 h-1 bg-gradient-to-r from-transparent via-ocean-turquoise to-transparent rounded-full" data-aos="width" data-aos-delay="600"></div>
+        </div>
+    </header>
+
+    <!-- Content Sections -->
+    <main class="container mx-auto px-6 py-10 space-y-12">
+
+        <!-- Phase 1: Visual & Content (Animated Cards) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-8 text-center md:text-right" data-aos="fade-left" data-aos-delay="100">
+                <div class="w-14 h-14 bg-ocean-turquoise/10 rounded-2xl flex items-center justify-center mb-6 mx-auto md:mr-0">
+                    <span class="text-3xl">🎨</span>
+                </div>
+                <h3 class="text-xl font-bold text-ocean-turquoise mb-4">الهوية البصرية</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">بناء شخصية بصرية قوية تعزز الثقة الفورية لدى زوار متجر شراع.</p>
+            </div>
+
+            <div class="glass-panel p-8 text-center md:text-right" data-aos="fade-left" data-aos-delay="300">
+                <div class="w-14 h-14 bg-ocean-blue/10 rounded-2xl flex items-center justify-center mb-6 mx-auto md:mr-0">
+                    <span class="text-3xl">🚀</span>
+                </div>
+                <h3 class="text-xl font-bold text-ocean-turquoise mb-4">سرعة الانتشار</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">استراتيجية نشر ذكية تستهدف أوقات ذروة تواجد جمهورك المثالي.</p>
+            </div>
+
+            <div class="glass-panel p-8 text-center md:text-right" data-aos="fade-left" data-aos-delay="500">
+                <div class="w-14 h-14 bg-ocean-bright/10 rounded-2xl flex items-center justify-center mb-6 mx-auto md:mr-0">
+                    <span class="text-3xl">🎯</span>
+                </div>
+                <h3 class="text-xl font-bold text-ocean-turquoise mb-4">دقة الاستهداف</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">توجيه المحتوى والرسائل الإعلانية لمن هم أكثر استعداداً للشراء فعلياً.</p>
+            </div>
+        </section>
+
+        <!-- The Core Visual (One main Chart/Funnel) -->
+        <section class="glass-panel p-10 md:p-16" data-aos="zoom-in-up">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-white mb-4">مسار النمو الرقمي</h2>
+                <p class="text-gray-400">المخطط الانسيابي لتحويل المشاهدات إلى مبيعات حقيقية</p>
+            </div>
+            
+            <div class="relative" style="height: 450px;">
+                <div id="mainFunnelPlot" style="width: 100%; height: 100%;"></div>
+            </div>
+        </section>
+
+        <!-- Secondary Info (Minimalist) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-panel p-10 flex items-center gap-8" data-aos="fade-right">
+                <div class="hidden md:block text-6xl opacity-20">⚙️</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">الربط التقني المتقدم</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><span class="w-2 h-2 bg-ocean-bright rounded-full"></span> تفعيل تتبع Meta & Google Pixels بدقة.</li>
+                        <li class="flex items-center gap-2"><span class="w-2 h-2 bg-ocean-bright rounded-full"></span> تحليل سلوك الزوار داخل صفحات المنتجات.</li>
+                        <li class="flex items-center gap-2"><span class="w-2 h-2 bg-ocean-bright rounded-full"></span> تحسين تلقائي للحملات بناءً على النتائج.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-panel p-10 flex items-center gap-8" data-aos="fade-left">
+                <div class="hidden md:block text-6xl opacity-20">📊</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">مزيج المحتوى الذكي</h3>
+                    <div class="flex gap-2">
+                        <div class="h-2 flex-grow bg-ocean-turquoise rounded-full" title="50% محتوى قيمي"></div>
+                        <div class="h-2 flex-grow bg-ocean-blue rounded-full" title="30% محتوى تفاعلي"></div>
+                        <div class="h-2 flex-grow bg-ocean-bright rounded-full" title="20% محتوى بيعي"></div>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-500 italic">نوازن بين القيمة المعرفية (50%)، التفاعل (30%)، والبيع المباشر (20%).</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Branding -->
+    <footer class="mt-24 pb-20 pt-32 bg-black/40 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ocean-turquoise/40 to-transparent"></div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div data-aos="zoom-in">
+                <img src="https://i.ibb.co/k2RJjfS4/Artboard-2.png" alt="Footer Logo" class="w-24 h-24 mx-auto object-contain mb-8 drop-shadow-[0_0_20px_rgba(0,245,255,0.4)]">
+                <h3 class="text-3xl font-black text-white mb-4 tracking-tighter">SHERA3 AGENCY</h3>
+                <p class="text-gray-500 max-w-md mx-auto mb-10">نحول الرؤى إلى واقع رقمي ملموس ونتائج تجارية مستدامة.</p>
+                
+                <a href="https://shera3agency.com/" target="_blank" class="px-10 py-4 bg-ocean-turquoise text-ocean-deep font-bold rounded-full hover:bg-white hover:scale-110 transition-all duration-300 shadow-xl shadow-ocean-turquoise/20">
+                    ابدأ رحلتك معنا الآن
+                </a>
+            </div>
+
+            <div class="mt-20 pt-8 border-t border-white/5 text-[12px] text-gray-600 tracking-widest uppercase">
+                جميع الحقوق محفوظة لدى <span class="text-ocean-turquoise font-bold">shera3 agency</span> &copy; 2025
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            mirror: false
+        });
+
+        // --- Plotly Funnel Visualization ---
+        const funnelData = [{
+            type: 'funnel',
+            y: ["الوصول والوعي", "الاهتمام والرغبة", "التحويل والبيع"],
+            x: [2500, 1400, 450],
+            textinfo: "value+percent initial",
+            marker: {
+                color: ["#00B4D8", "#0077B6", "#00F5FF"],
+                line: { width: 0 }
+            },
+            connector: { line: { color: "rgba(255,255,255,0.1)", width: 1 } }
+        }];
+
+        const funnelLayout = {
+            font: { family: 'Cairo', color: '#94a3b8', size: 14 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            margin: { l: 150, r: 50, t: 20, b: 20 },
+            showlegend: false
+        };
+
+        const config = { responsive: true, displayModeBar: false };
+        
+        // Render on load
+        window.addEventListener('load', () => {
+            Plotly.newPlot('mainFunnelPlot', funnelData, funnelLayout, config);
+        });
+    </script>
+</body>
+</html>
